@@ -1,0 +1,46 @@
+{
+  "name": "escale-pebble",
+  "author": "Escale contributors",
+  "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Escale",
+    "uuid": "6af9ef12-5c61-4b1b-baa0-720ae74aa276",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "capabilities": [
+      "configurable"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [
+      "TITLE",
+      "WHEN",
+      "ROUTE",
+      "PLATFORM",
+      "CODE",
+      "CODE_FORMAT",
+      "STATUS"
+    ],
+    "resources": {
+      "media": []
+    }
+  }
+}

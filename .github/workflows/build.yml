@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test the phone side
+        run: npm test
+      - uses: astral-sh/setup-uv@v7
+      - name: Install the Pebble SDK
+        # pebble-tool from PyPI; the SDK and its toolchain from sdk.repebble.com
+        run: |
+          uv tool install pebble-tool --python 3.13
+          pebble sdk install latest
+      - name: Build the watch app
+        run: pebble build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escale-pebble
+          path: build/*.pbw
+          if-no-files-found: error
